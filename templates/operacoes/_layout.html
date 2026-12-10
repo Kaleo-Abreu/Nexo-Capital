@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block body_class %}page-ops{% endblock %}
+
+{% block extra_head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/operacoes.css') }}" />
+{% endblock %}
+
+{% block body %}
+{% set usuario = session.get('usuario') %}
+{% set nome = (usuario.get('nome') if usuario is mapping else usuario) or session.get('username') or 'Investidor' %}
+{% set path = request.path %}
+{% set secao = 'central' %}
+{% if path == '/operacoes/cadastrar' %}
+  {% set secao = 'cadastro' %}
+{% elif path.startswith('/operacoes/pesquisar') or path.startswith('/operacoes/resultado') %}
+  {% set secao = 'pesquisar' %}
+{% elif path.startswith('/operacoes') %}
+  {% set secao = 'lista' %}
+{% endif %}
+
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="ops" data-ops>
+  <aside class="ops-sidebar" id="ops-sidebar" data-ops-sidebar>
+    <div class="ops-sidebar__top">
+      <a class="brand" href="{{ url_for('index_operacao') }}" aria-label="Nexo Capital — operações">
+        <span class="brand__mark" aria-hidden="true">N</span>
+        <span class="brand__word">
+          <span class="brand__name">Nexo</span>
+          <span class="brand__sub">Capital</span>
+        </span>
+      </a>
+      <button class="ops-sidebar__close" type="button" data-ops-close aria-label="Fechar menu">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <nav class="ops-nav" aria-label="Navegação de operações">
+      <p class="ops-nav__label">Painel</p>
+
+      <a class="ops-nav__link{% if secao == 'central' %} is-active{% endif %}" href="{{ url_for('index_operacao') }}">
+        <svg class="ops-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+        Central de operações
+      </a>
+
+      <a class="ops-nav__link{% if secao == 'cadastro' %} is-active{% endif %}" href="/operacoes/cadastrar">
+        <svg class="ops-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+        </svg>
+        Nova operação
+      </a>
+
+      <a class="ops-nav__link{% if secao == 'lista' %} is-active{% endif %}" href="/operacoes">
+        <svg class="ops-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round" />
+        </svg>
+        Operações
+      </a>
+
+      <a class="ops-nav__link{% if secao == 'pesquisar' %} is-active{% endif %}" href="/operacoes/pesquisar">
+        <svg class="ops-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        Pesquisar
+      </a>
+    </nav>
+
+    <div class="ops-sidebar__foot">
+      <div class="ops-user">
+        <span class="ops-user__avatar" aria-hidden="true">{{ nome[0]|upper }}</span>
+        <div class="ops-user__info">
+          <p class="ops-user__name">{{ nome }}</p>
+          <p class="ops-user__meta">Sessão ativa</p>
+        </div>
+      </div>
+      <a class="ops-logout" href="{{ url_for('logout') }}">Sair <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </aside>
+
+  <div class="ops-backdrop" data-ops-backdrop hidden></div>
+
+  <div class="ops-shell">
+    <header class="ops-topbar">
+      <button class="ops-menu" type="button" data-ops-open aria-expanded="false" aria-controls="ops-sidebar" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="ops-topbar__title">
+        <p class="ops-breadcrumb">Nexo Capital <span aria-hidden="true">/</span> Operações</p>
+        <h1>{% block page_title %}Central de operações{% endblock %}</h1>
+      </div>
+
+      <div class="ops-topbar__actions">
+        {% block page_actions %}{% endblock %}
+      </div>
+    </header>
+
+    <main class="ops-main" id="conteudo">
+      {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+          <div class="flash-stack" role="status">
+            {% for categoria, mensagem in mensagens %}
+              <div class="flash flash--{{ categoria }}">{{ mensagem }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/operacoes.js') }}" defer></script>
+{% endblock %}

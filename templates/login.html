@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar — Nexo Capital{% endblock %}
+{% block meta_description %}Acesse sua conta Nexo Capital com sessão protegida.{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block body %}
+<div class="auth">
+  <aside class="auth__brand">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Nexo Capital — início">
+      <span class="brand__mark" aria-hidden="true">N</span>
+      <span class="brand__word">
+        <span class="brand__name">Nexo</span>
+        <span class="brand__sub">Capital</span>
+      </span>
+    </a>
+
+    <div class="auth__statement">
+      <p class="eyebrow"><span class="eyebrow__line"></span>Acesso privado</p>
+      <blockquote>&ldquo;Disciplina não é sobre restringir o capital. É sobre enxergá-lo inteiro.&rdquo;</blockquote>
+      <p class="auth__statement-by">Mesa Nexo · Gestão patrimonial</p>
+    </div>
+
+    <div class="auth__meta">
+      <div class="auth__meta-item">
+        <span>Ambiente</span>
+        <strong>Protegido</strong>
+      </div>
+      <div class="auth__meta-item">
+        <span>Sessão</span>
+        <strong>Criptografada</strong>
+      </div>
+      <div class="auth__meta-item">
+        <span>Suporte</span>
+        <strong>24 / 7</strong>
+      </div>
+    </div>
+  </aside>
+
+  <main class="auth__panel">
+    <div class="auth__form-wrap">
+      <a class="auth__back" href="{{ url_for('index') }}"><span aria-hidden="true">&larr;</span> Voltar ao início</a>
+
+      <header class="auth__head">
+        <p class="eyebrow">Bem-vindo de volta</p>
+        <h1>Acessar sua conta</h1>
+        <p>Entre com suas credenciais para retomar sua visão patrimonial.</p>
+      </header>
+
+      {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+          <div class="flash-stack" role="status">
+            {% for categoria, mensagem in mensagens %}
+              <div class="flash flash--{{ categoria }}">{{ mensagem }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% if error %}
+        <div class="flash-stack" role="alert">
+          {% if error is string %}
+            <div class="flash flash--erro">{{ error }}</div>
+          {% else %}
+            {% for mensagem in error %}
+              <div class="flash flash--erro">{{ mensagem }}</div>
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <form class="auth__form" method="post" action="{{ url_for('login') }}" data-login-form>
+        {% if csrf_token is defined %}
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        {% endif %}
+
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" placeholder="seu.usuario" required />
+        </div>
+
+        <div class="field">
+          <div class="field__label-row">
+            <label for="login-senha">Senha</label>
+          </div>
+          <div class="field__control">
+            <input id="login-senha" name="senha" type="password" autocomplete="current-password" placeholder="••••••••" required />
+            <button class="field__toggle" type="button" data-password-toggle aria-label="Mostrar senha" aria-pressed="false">
+              <span data-eye-show>Ver</span><span data-eye-hide hidden>Ocultar</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit" data-submit>
+          <span data-submit-label>Entrar</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+
+        <p class="auth__secure"><span class="status-dot status-dot--inline"></span> Sessão protegida por criptografia</p>
+      </form>
+
+      <p class="auth__foot">Ainda não tem conta? <a href="{{ url_for('cadastro') }}">Criar conta</a></p>
+    </div>
+  </main>
+</div>
+{% endblock %}

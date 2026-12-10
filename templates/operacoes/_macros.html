@@ -1,0 +1,23 @@
+{% macro moeda(valor) -%}
+{%- set numero = (valor|float) if valor is not none else 0 -%}
+R$ {{ "{:,.2f}".format(numero).replace(",", "X").replace(".", ",").replace("X", ".") }}
+{%- endmacro %}
+
+{% macro data_br(valor) -%}
+{%- if not valor -%}
+—
+{%- elif valor is string -%}
+{{ valor[8:10] }}/{{ valor[5:7] }}/{{ valor[0:4] }}
+{%- else -%}
+{{ valor.strftime("%d/%m/%Y") }}
+{%- endif -%}
+{%- endmacro %}
+
+{% macro data_iso(valor) -%}
+{%- if not valor -%}
+{%- elif valor is string -%}
+{{ valor[:10] }}
+{%- else -%}
+{{ valor.strftime("%Y-%m-%d") }}
+{%- endif -%}
+{%- endmacro %}

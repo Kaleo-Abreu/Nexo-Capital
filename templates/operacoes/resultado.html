@@ -1,0 +1,136 @@
+{% extends "operacoes/_layout.html" %}
+{% from "operacoes/_macros.html" import moeda, data_br %}
+
+{% block title %}Resultado da pesquisa — Nexo Capital{% endblock %}
+{% block page_title %}Resultado da pesquisa{% endblock %}
+
+{% block page_actions %}
+  <a class="btn btn--ghost btn--sm" href="/operacoes/pesquisar">Nova pesquisa</a>
+  <a class="btn btn--primary btn--sm" href="/operacoes/cadastrar">Nova operação</a>
+{% endblock %}
+
+{% block content %}
+{% set lista = resultado if resultado is defined and resultado else [] %}
+{% set f = filtros if filtros is defined and filtros else {} %}
+{% set tem_filtros = f.get('tipo_pesquisa') or f.get('id_operacao') or f.get('ativo') or f.get('data_inicio') or f.get('data_fim') %}
+{% set resumo = resumo if resumo is defined and resumo else {
+  "total": lista|length,
+  "volume": lista|map(attribute='valor_bruto')|map('float')|sum,
+  "taxas": lista|map(attribute='taxas')|map('float')|sum,
+  "liquido": lista|map(attribute='valor_liquido')|map('float')|sum
+} %}
+
+<section class="ops-intro">
+  <p class="ops-kicker">Consulta</p>
+  <p class="ops-lead">Resultados encontrados para os filtros aplicados. Revise os valores e abra os detalhes de cada registro.</p>
+</section>
+
+{% if tem_filtros %}
+<div class="ops-chips" aria-label="Filtros aplicados">
+  <span class="ops-chips__label">Filtros:</span>
+  {% if f.get('tipo_pesquisa') == 'id' and f.get('id_operacao') %}
+    <span class="ops-chip">ID: <strong>{{ f.get('id_operacao') }}</strong></span>
+  {% elif f.get('tipo_pesquisa') == 'ativo' and f.get('ativo') %}
+    <span class="ops-chip">Ativo: <strong>{{ f.get('ativo') }}</strong></span>
+  {% elif f.get('tipo_pesquisa') == 'periodo' %}
+    <span class="ops-chip">De: <strong>{{ data_br(f.get('data_inicio')) }}</strong></span>
+    <span class="ops-chip">Até: <strong>{{ data_br(f.get('data_fim')) }}</strong></span>
+  {% endif %}
+  <a class="ops-link" href="/operacoes/pesquisar">Alterar pesquisa</a>
+</div>
+{% endif %}
+
+<section class="ops-metrics" aria-label="Resumo dos resultados">
+  <article class="ops-metric">
+    <p class="ops-metric__label">Resultados</p>
+    <p class="ops-metric__value">{{ resumo.total }}</p>
+    <p class="ops-metric__hint">Operações encontradas</p>
+  </article>
+  <article class="ops-metric">
+    <p class="ops-metric__label">Volume bruto</p>
+    <p class="ops-metric__value">{{ moeda(resumo.volume) }}</p>
+    <p class="ops-metric__hint">Total dos resultados</p>
+  </article>
+  <article class="ops-metric">
+    <p class="ops-metric__label">Taxas</p>
+    <p class="ops-metric__value">{{ moeda(resumo.taxas) }}</p>
+    <p class="ops-metric__hint">Custos no período</p>
+  </article>
+  <article class="ops-metric ops-metric--accent">
+    <p class="ops-metric__label">Resultado líquido</p>
+    <p class="ops-metric__value">{{ moeda(resumo.liquido) }}</p>
+    <p class="ops-metric__hint">Após taxas</p>
+  </article>
+</section>
+
+<section class="ops-block">
+  <div class="ops-card">
+    <div class="ops-card__head">
+      <div>
+        <p class="ops-kicker">Operações</p>
+        <h2 class="ops-h2 ops-h2--sm">Registros encontrados</h2>
+      </div>
+      <span class="ops-count">{{ lista|length if lista else 0 }} registro{{ '' if lista and lista|length == 1 else 's' }}</span>
+    </div>
+
+    {% if lista %}
+      <div class="ops-table-wrap">
+        <table class="ops-table ops-table--wide">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Ativo</th>
+              <th>Tipo</th>
+              <th class="ops-table__num">Qtd.</th>
+              <th class="ops-table__num">Unitário</th>
+              <th class="ops-table__num">Bruto</th>
+              <th class="ops-table__num">Taxas</th>
+              <th class="ops-table__num">Líquido</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in lista %}
+              <tr>
+                <td data-label="Data">{{ data_br(item.data) }}</td>
+                <td data-label="Ativo"><span class="ops-ativo">{{ item.ativo }}</span></td>
+                <td data-label="Tipo">
+                  <span class="ops-badge ops-badge--{{ 'compra' if item.tipo_operacao|lower == 'compra' else 'venda' }}">{{ item.tipo_operacao }}</span>
+                </td>
+                <td data-label="Qtd." class="ops-table__num">{{ item.quantidade }}</td>
+                <td data-label="Unitário" class="ops-table__num ops-money">{{ moeda(item.valor_unitario) }}</td>
+                <td data-label="Bruto" class="ops-table__num ops-money">{{ moeda(item.valor_bruto) }}</td>
+                <td data-label="Taxas" class="ops-table__num ops-money ops-money--muted">{{ moeda(item.taxas) }}</td>
+                <td data-label="Líquido" class="ops-table__num ops-money">{{ moeda(item.valor_liquido) }}</td>
+                <td data-label="" class="ops-table__actions">
+                  <a class="ops-link" href="/operacoes/detalhes/{{ item.id }}">Detalhes</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% elif tem_filtros %}
+      <div class="ops-empty">
+        {% if f.get('tipo_pesquisa') == 'id' %}
+          <p class="ops-empty__title">Operação não localizada</p>
+          <p class="ops-empty__text">Verifique o ID informado e tente novamente.</p>
+        {% elif f.get('tipo_pesquisa') == 'ativo' %}
+          <p class="ops-empty__title">Nenhuma operação encontrada para este ativo</p>
+          <p class="ops-empty__text">Confira o código do ativo e tente novamente.</p>
+        {% else %}
+          <p class="ops-empty__title">Nenhuma operação encontrada no período</p>
+          <p class="ops-empty__text">Tente ampliar o intervalo de datas pesquisado.</p>
+        {% endif %}
+        <a class="btn btn--ghost btn--sm" href="/operacoes/pesquisar">Nova pesquisa</a>
+      </div>
+    {% else %}
+      <div class="ops-empty">
+        <p class="ops-empty__title">Nenhuma pesquisa realizada</p>
+        <p class="ops-empty__text">Use a pesquisa para localizar operações por ID, ativo ou período.</p>
+        <a class="btn btn--primary btn--sm" href="/operacoes/pesquisar">Pesquisar operações</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

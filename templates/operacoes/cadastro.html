@@ -1,0 +1,109 @@
+{% extends "operacoes/_layout.html" %}
+{% from "operacoes/_macros.html" import data_iso, moeda %}
+
+{% block title %}Nova operação — Nexo Capital{% endblock %}
+{% block page_title %}Nova operação{% endblock %}
+
+{% block page_actions %}
+  <a class="btn btn--ghost btn--sm" href="/operacoes">Voltar para operações</a>
+{% endblock %}
+
+{% block content %}
+{% set d = dados if dados is defined and dados else {} %}
+
+<section class="ops-intro">
+  <p class="ops-kicker">Registro</p>
+  <p class="ops-lead">Informe os dados da compra ou venda. O valor bruto, as taxas e o valor líquido são calculados automaticamente.</p>
+</section>
+
+{% with mensagens = get_flashed_messages(with_categories=true) %}
+  {% if mensagens %}
+    <div class="flash-stack" role="status">
+      {% for categoria, mensagem in mensagens %}
+        <div class="flash flash--{{ categoria }}">{{ mensagem }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% if erros is defined and erros %}
+  <div class="flash-stack" role="alert">
+    {% for erro in erros %}
+      <div class="flash flash--erro">{{ erro }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="ops-form-layout">
+  <form class="ops-card ops-form" method="post" action="/operacoes/cadastrar" data-op-form>
+    <div class="ops-card__head">
+      <div>
+        <p class="ops-kicker">Dados da operação</p>
+        <h2 class="ops-h2 ops-h2--sm">Preencha os campos</h2>
+      </div>
+    </div>
+
+    <div class="ops-form__body">
+      <div class="ops-form__grid">
+        <div class="field">
+          <label for="op-ativo">Ativo</label>
+          <input id="op-ativo" name="ativo" type="text" maxlength="6" placeholder="PETR4" value="{{ d.get('ativo', '') }}" data-op-ativo autocomplete="off" required />
+          <p class="field__note">Código do ativo, com até 6 caracteres.</p>
+        </div>
+
+        <div class="field">
+          <label for="op-tipo">Tipo de operação</label>
+          <select id="op-tipo" name="tipo_operacao" data-op-tipo required>
+            <option value="1"{% if d.get('tipo_operacao', 'compra')|string|lower in ['1', 'compra'] %} selected{% endif %}>Compra</option>
+            <option value="2"{% if d.get('tipo_operacao', '')|string|lower in ['2', 'venda'] %} selected{% endif %}>Venda</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="op-data">Data</label>
+          <input id="op-data" name="data" type="date" value="{{ data_iso(d.get('data', '')) }}" required />
+        </div>
+
+        <div class="field">
+          <label for="op-quantidade">Quantidade</label>
+          <input id="op-quantidade" name="quantidade" type="number" min="1" step="1" inputmode="numeric" placeholder="100" value="{{ d.get('quantidade', '') }}" data-op-quantidade required />
+        </div>
+
+        <div class="field">
+          <label for="op-valor-unitario">Valor unitário (R$)</label>
+          <input id="op-valor-unitario" name="valor_unitario" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" value="{{ d.get('valor_unitario', '') }}" data-op-valor required />
+        </div>
+
+      </div>
+
+      <div class="ops-form__actions">
+        <button class="btn btn--primary" type="submit">Salvar operação</button>
+        <a class="btn btn--ghost" href="/operacoes">Cancelar</a>
+      </div>
+    </div>
+  </form>
+
+  <aside class="ops-preview" aria-label="Prévia dos valores">
+    <p class="ops-kicker">Prévia</p>
+    <h2 class="ops-h2 ops-h2--sm">Resumo da operação</h2>
+
+    <dl class="ops-preview__list">
+      <div class="ops-preview__row">
+        <dt>Valor bruto</dt>
+        <dd data-op-bruto>R$ 0,00</dd>
+      </div>
+      <div class="ops-preview__row">
+        <dt>Taxas</dt>
+        <dd data-op-taxas-saida>R$ 0,00</dd>
+      </div>
+      <div class="ops-preview__row ops-preview__row--total">
+        <dt>Valor líquido</dt>
+        <dd data-op-liquido>R$ 0,00</dd>
+      </div>
+    </dl>
+
+    <p class="ops-preview__note" data-op-nota>Compra: valor bruto + taxas. Venda: valor bruto − taxas.</p>
+    <p class="ops-preview__hint">Os valores são recalculados conforme você digita. A confirmação final acontece ao salvar.</p>
+  </aside>
+</div>
+{% endblock %}

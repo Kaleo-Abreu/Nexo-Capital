@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Criar conta — Nexo Capital{% endblock %}
+{% block meta_description %}Crie sua conta Nexo Capital com username, e-mail e senha.{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block body %}
+<div class="auth">
+  <aside class="auth__brand">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Nexo Capital — início">
+      <span class="brand__mark" aria-hidden="true">N</span>
+      <span class="brand__word">
+        <span class="brand__name">Nexo</span>
+        <span class="brand__sub">Capital</span>
+      </span>
+    </a>
+
+    <div class="auth__statement">
+      <p class="eyebrow"><span class="eyebrow__line"></span>Acesso privado</p>
+      <blockquote>&ldquo;Disciplina não é sobre restringir o capital. É sobre enxergá-lo inteiro.&rdquo;</blockquote>
+      <p class="auth__statement-by">Mesa Nexo · Gestão patrimonial</p>
+    </div>
+
+    <div class="auth__meta">
+      <div class="auth__meta-item">
+        <span>Ambiente</span>
+        <strong>Protegido</strong>
+      </div>
+      <div class="auth__meta-item">
+        <span>Sessão</span>
+        <strong>Criptografada</strong>
+      </div>
+      <div class="auth__meta-item">
+        <span>Suporte</span>
+        <strong>24 / 7</strong>
+      </div>
+    </div>
+  </aside>
+
+  <main class="auth__panel">
+    <div class="auth__form-wrap">
+      <a class="auth__back" href="{{ url_for('index') }}"><span aria-hidden="true">&larr;</span> Voltar ao início</a>
+
+      <header class="auth__head">
+        <p class="eyebrow">Novo acesso</p>
+        <h1>Criar sua conta</h1>
+        <p>Escolha um username, informe seu e-mail e defina uma senha.</p>
+      </header>
+
+      {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+          <div class="flash-stack" role="status">
+            {% for categoria, mensagem in mensagens %}
+              <div class="flash flash--{{ categoria }}">{{ mensagem }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% if errors %}
+        <div class="flash-stack" role="alert">
+          {% for erro in errors %}
+            <div class="flash flash--erro">{{ erro }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if error %}
+        <div class="flash-stack" role="alert">
+          <div class="flash flash--erro">{{ error }}</div>
+        </div>
+      {% endif %}
+
+      <form class="auth__form" method="post" action="{{ url_for('cadastro') }}" data-register-form>
+        {% if csrf_token is defined %}
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        {% endif %}
+
+        <div class="field">
+          <label for="cadastro-username">Username</label>
+          <input id="cadastro-username" name="username" type="text" autocomplete="username" placeholder="seu.usuario" minlength="3" maxlength="30" value="{{ dados.username if dados else '' }}" required />
+        </div>
+
+        <div class="field">
+          <label for="cadastro-email">E-mail</label>
+          <input id="cadastro-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" value="{{ dados.email if dados else '' }}" required />
+        </div>
+
+        <div class="field">
+          <label for="cadastro-senha">Senha</label>
+          <div class="field__control">
+            <input id="cadastro-senha" name="senha" type="password" autocomplete="new-password" placeholder="Crie uma senha segura" minlength="8" required />
+            <button class="field__toggle" type="button" data-password-toggle aria-label="Mostrar senha" aria-pressed="false">
+              <span data-eye-show>Ver</span><span data-eye-hide hidden>Ocultar</span>
+            </button>
+          </div>
+          <p class="field__note">Use ao menos 8 caracteres, com letras e números.</p>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit" data-submit>
+          <span data-submit-label>Criar conta</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+
+        <p class="auth__secure"><span class="status-dot status-dot--inline"></span> Seus dados são criptografados</p>
+      </form>
+
+      <p class="auth__foot">Já tem uma conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+    </div>
+  </main>
+</div>
+{% endblock %}

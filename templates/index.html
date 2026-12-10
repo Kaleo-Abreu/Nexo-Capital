@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block title %}Nexo Capital — Clareza sobre cada centavo{% endblock %}
+{% block meta_description %}Uma visão única do seu patrimônio. Contas, investimentos e despesas com a precisão de uma mesa privada.{% endblock %}
+{% block body_class %}page-landing{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell hero__grid">
+    <div class="hero__copy" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__line"></span>Gestão patrimonial privada</p>
+      <h1 id="hero-title" class="hero__title">Clareza sobre<br />cada <em>centavo</em>.</h1>
+      <p class="hero__lead">
+        Uma visão única do seu patrimônio. Acompanhe contas, investimentos e despesas
+        com a precisão de uma mesa privada — sem ruído, sem excesso.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{{ url_for('login') }}">
+          Acessar minha conta <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn btn--ghost" href="#recursos">Conhecer recursos</a>
+      </div>
+
+      <dl class="hero__proof">
+        <div>
+          <dt>Patrimônio acompanhado</dt>
+          <dd>R$ 4,2 bi</dd>
+        </div>
+        <div>
+          <dt>Contas conectadas</dt>
+          <dd>18.400+</dd>
+        </div>
+        <div>
+          <dt>Disponibilidade</dt>
+          <dd>99,98%</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero__panel" data-reveal>
+      <article class="ledger" aria-label="Exemplo de resumo consolidado">
+        <header class="ledger__head">
+          <div>
+            <p class="ledger__kicker">Resumo consolidado</p>
+            <p class="ledger__date">Dezembro de 2026</p>
+          </div>
+          <span class="status-dot">Ao vivo</span>
+        </header>
+
+        <p class="ledger__label">Saldo total</p>
+        <p class="ledger__balance">R$ 1.284.730<span>,00</span></p>
+        <p class="ledger__delta"><span class="up">+12,4%</span> no mês</p>
+
+        <svg class="ledger__chart" viewBox="0 0 420 120" role="img" aria-label="Evolução do saldo nos últimos meses">
+          <defs>
+            <linearGradient id="ledgerFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C8A45C" stop-opacity=".28" />
+              <stop offset="100%" stop-color="#C8A45C" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="ledgerLine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9A7B3E" />
+              <stop offset="100%" stop-color="#E3C689" />
+            </linearGradient>
+          </defs>
+          <path d="M0 88 C 30 84 42 70 70 74 C 98 78 108 54 138 58 C 168 62 176 46 206 50 C 236 54 244 34 274 38 C 304 42 314 22 344 28 C 374 34 390 16 420 20 L 420 120 L 0 120 Z" fill="url(#ledgerFill)" />
+          <path d="M0 88 C 30 84 42 70 70 74 C 98 78 108 54 138 58 C 168 62 176 46 206 50 C 236 54 244 34 274 38 C 304 42 314 22 344 28 C 374 34 390 16 420 20" fill="none" stroke="url(#ledgerLine)" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+
+        <ul class="allocation">
+          <li class="allocation__row">
+            <span>Renda fixa</span><span class="allocation__pct">48%</span>
+            <span class="allocation__bar"><span style="width: 48%"></span></span>
+          </li>
+          <li class="allocation__row">
+            <span>Ações</span><span class="allocation__pct">27%</span>
+            <span class="allocation__bar"><span style="width: 27%"></span></span>
+          </li>
+          <li class="allocation__row">
+            <span>Fundos</span><span class="allocation__pct">17%</span>
+            <span class="allocation__bar"><span style="width: 17%"></span></span>
+          </li>
+          <li class="allocation__row">
+            <span>Caixa</span><span class="allocation__pct">8%</span>
+            <span class="allocation__bar"><span style="width: 8%"></span></span>
+          </li>
+        </ul>
+      </article>
+
+      <p class="hero__note">
+        <span class="hero__note-dot" aria-hidden="true"></span>
+        Sessão protegida · criptografia de ponta a ponta
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Indicadores de mercado">
+  <div class="ticker__track">
+    <div class="ticker__group">
+      <span class="ticker__item"><span class="ticker__name">CDI</span><span class="ticker__value">10,65%</span><span class="ticker__delta up">+0,02</span></span>
+      <span class="ticker__item"><span class="ticker__name">IPCA</span><span class="ticker__value">4,12%</span><span class="ticker__delta down">-0,08</span></span>
+      <span class="ticker__item"><span class="ticker__name">USD/BRL</span><span class="ticker__value">5,42</span><span class="ticker__delta up">+0,31%</span></span>
+      <span class="ticker__item"><span class="ticker__name">IBOV</span><span class="ticker__value">128.940</span><span class="ticker__delta up">+0,84%</span></span>
+      <span class="ticker__item"><span class="ticker__name">S&amp;P 500</span><span class="ticker__value">5.980</span><span class="ticker__delta up">+0,52%</span></span>
+      <span class="ticker__item"><span class="ticker__name">Ouro</span><span class="ticker__value">612,40</span><span class="ticker__delta up">+0,67%</span></span>
+    </div>
+    <div class="ticker__group" aria-hidden="true">
+      <span class="ticker__item"><span class="ticker__name">CDI</span><span class="ticker__value">10,65%</span><span class="ticker__delta up">+0,02</span></span>
+      <span class="ticker__item"><span class="ticker__name">IPCA</span><span class="ticker__value">4,12%</span><span class="ticker__delta down">-0,08</span></span>
+      <span class="ticker__item"><span class="ticker__name">USD/BRL</span><span class="ticker__value">5,42</span><span class="ticker__delta up">+0,31%</span></span>
+      <span class="ticker__item"><span class="ticker__name">IBOV</span><span class="ticker__value">128.940</span><span class="ticker__delta up">+0,84%</span></span>
+      <span class="ticker__item"><span class="ticker__name">S&amp;P 500</span><span class="ticker__value">5.980</span><span class="ticker__delta up">+0,52%</span></span>
+      <span class="ticker__item"><span class="ticker__name">Ouro</span><span class="ticker__value">612,40</span><span class="ticker__delta up">+0,67%</span></span>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="recursos">
+  <div class="shell">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__line"></span>Recursos</p>
+      <h2 class="section__title">Tudo o que importa,<br /><em>em um só lugar.</em></h2>
+      <p class="section__lead">
+        Do saldo consolidado ao último lançamento: uma leitura sóbria e precisa da sua vida financeira,
+        pensada para decidir com calma.
+      </p>
+    </header>
+
+    <div class="bento">
+      <article class="bento__card bento__card--wide" data-reveal>
+        <div class="bento__head">
+          <div>
+            <h3 class="bento__title">Visão consolidada</h3>
+            <p class="bento__meta">Entradas e saídas · últimos 7 meses</p>
+          </div>
+          <span class="bento__tag">Tempo real</span>
+        </div>
+        <div class="bento__chart" aria-hidden="true">
+          <span class="bento__bar" style="--h: 42%"></span>
+          <span class="bento__bar" style="--h: 58%"></span>
+          <span class="bento__bar" style="--h: 49%"></span>
+          <span class="bento__bar" style="--h: 72%"></span>
+          <span class="bento__bar" style="--h: 64%"></span>
+          <span class="bento__bar" style="--h: 88%"></span>
+          <span class="bento__bar" style="--h: 96%"></span>
+        </div>
+        <div class="bento__legend">
+          <span>Saldo projetado</span>
+          <strong>R$ 1.284.730</strong>
+        </div>
+      </article>
+
+      <article class="bento__card" data-reveal>
+        <div class="bento__head">
+          <div>
+            <h3 class="bento__title">Lançamentos recentes</h3>
+            <p class="bento__meta">Classificação automática</p>
+          </div>
+        </div>
+        <ul class="tx-list">
+          <li class="tx">
+            <div>
+              <p class="tx__name">Dividendos · PETR4</p>
+              <p class="tx__meta">Investimentos · hoje</p>
+            </div>
+            <span class="tx__amount in">+ R$ 1.240,00</span>
+          </li>
+          <li class="tx">
+            <div>
+              <p class="tx__name">Assinatura Nexo Pro</p>
+              <p class="tx__meta">Serviços · ontem</p>
+            </div>
+            <span class="tx__amount out">- R$ 49,90</span>
+          </li>
+          <li class="tx">
+            <div>
+              <p class="tx__name">Transferência recebida</p>
+              <p class="tx__meta">Entrada · 02 dez</p>
+            </div>
+            <span class="tx__amount in">+ R$ 8.500,00</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="bento__card" data-reveal>
+        <div class="bento__head">
+          <div>
+            <h3 class="bento__title">Orçamento por categoria</h3>
+            <p class="bento__meta">Dezembro · ciclo atual</p>
+          </div>
+        </div>
+        <ul class="budget">
+          <li class="budget__row">
+            <span>Moradia</span><span class="budget__pct">68%</span>
+            <span class="budget__bar"><span style="--w: 68%"></span></span>
+          </li>
+          <li class="budget__row">
+            <span>Alimentação</span><span class="budget__pct">42%</span>
+            <span class="budget__bar"><span style="--w: 42%"></span></span>
+          </li>
+          <li class="budget__row is-high">
+            <span>Investimentos</span><span class="budget__pct">91%</span>
+            <span class="budget__bar"><span style="--w: 91%"></span></span>
+          </li>
+          <li class="budget__row">
+            <span>Lazer</span><span class="budget__pct">27%</span>
+            <span class="budget__bar"><span style="--w: 27%"></span></span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="bento__card bento__card--wide" data-reveal>
+        <div class="bento__head">
+          <div>
+            <h3 class="bento__title">Relatórios sob medida</h3>
+            <p class="bento__meta">Exportação em um clique</p>
+          </div>
+          <span class="bento__tag">PDF · CSV</span>
+        </div>
+        <div class="report">
+          <div class="report__file">
+            <span class="report__icon" aria-hidden="true">PDF</span>
+            <div>
+              <p class="report__name">Extrato consolidado</p>
+              <p class="report__meta">Todas as contas · Dez/2026</p>
+            </div>
+          </div>
+          <span class="report__dl">Baixar</span>
+        </div>
+        <div class="report">
+          <div class="report__file">
+            <span class="report__icon" aria-hidden="true">PDF</span>
+            <div>
+              <p class="report__name">Relatório mensal</p>
+              <p class="report__meta">Performance e alocação</p>
+            </div>
+          </div>
+          <span class="report__dl">Baixar</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="security" id="seguranca">
+  <div class="shell security__inner">
+    <div class="security__intro" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__line"></span>Segurança</p>
+      <h2 class="section__title">Seu patrimônio<br /><em>sob custódia.</em></h2>
+      <p class="section__lead">
+        Acesso por sessão autenticada, tráfego cifrado e controle por conta.
+        Discrição não é um detalhe — é a estrutura.
+      </p>
+    </div>
+
+    <ul class="security__list">
+      <li class="security__item" data-reveal>
+        <span class="security__num">01</span>
+        <div>
+          <h3>Sessão protegida</h3>
+          <p>Cookies de sessão assinados, expiração automática e encerramento seguro a qualquer momento.</p>
+        </div>
+      </li>
+      <li class="security__item" data-reveal>
+        <span class="security__num">02</span>
+        <div>
+          <h3>Criptografia de ponta a ponta</h3>
+          <p>Dados sensíveis cifrados em repouso e em trânsito, com chaves isoladas por ambiente.</p>
+        </div>
+      </li>
+      <li class="security__item" data-reveal>
+        <span class="security__num">03</span>
+        <div>
+          <h3>Acesso controlado</h3>
+          <p>Autenticação dedicada e trilha de auditoria para cada entrada na sua conta.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="shell">
+    <div class="cta__inner" data-reveal>
+      <p class="eyebrow eyebrow--center"><span class="eyebrow__line"></span>Comece agora<span class="eyebrow__line"></span></p>
+      <h2>Seu patrimônio merece uma visão à altura.</h2>
+      <p>Entre na sua conta e retome a leitura completa das suas finanças em um só lugar.</p>
+      <a class="btn btn--primary" href="{{ url_for('login') }}">
+        Acessar minha conta <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block floating %}
+{% if not session.get('usuario') %}
+<a class="floating-login" href="{{ url_for('login') }}" aria-label="Entrar na sua conta">
+  <span class="floating-login__pulse" aria-hidden="true"></span>
+  <span class="floating-login__label">Entrar na conta</span>
+  <span class="floating-login__icon" aria-hidden="true">&rarr;</span>
+</a>
+{% endif %}
+{% endblock %}

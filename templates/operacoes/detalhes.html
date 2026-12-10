@@ -1,0 +1,92 @@
+{% extends "operacoes/_layout.html" %}
+{% from "operacoes/_macros.html" import moeda, data_br %}
+
+{% set op = operacao if operacao is defined and operacao else none %}
+{% set compra = (op.tipo_operacao|lower == 'compra') if op else false %}
+
+{% block title %}Detalhes da operação — Nexo Capital{% endblock %}
+{% block page_title %}Detalhes da operação{% endblock %}
+
+{% block page_actions %}
+  <a class="btn btn--ghost btn--sm" href="/operacoes">Voltar</a>
+  {% if op %}
+    <a class="btn btn--primary btn--sm" href="/operacoes/editar/{{ op.id }}">Editar</a>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+{% if op %}
+<section class="ops-intro">
+  <p class="ops-kicker">Registro #{{ op.id }}</p>
+  <p class="ops-lead">Confira abaixo todos os valores registrados para esta operação.</p>
+</section>
+
+<section class="ops-detail">
+  <header class="ops-detail__hero">
+    <div class="ops-detail__identity">
+      <span class="ops-detail__ticker">{{ op.ativo }}</span>
+      <div class="ops-detail__meta">
+        <span class="ops-badge ops-badge--{{ 'compra' if compra else 'venda' }}">{{ op.tipo_operacao }}</span>
+        <span class="ops-detail__date">{{ data_br(op.data) }}</span>
+      </div>
+    </div>
+
+    <div class="ops-detail__total">
+      <p class="ops-detail__total-label">Valor líquido</p>
+      <p class="ops-detail__total-value">{{ moeda(op.valor_liquido) }}</p>
+      <p class="ops-detail__total-hint">{{ 'Bruto + taxas' if compra else 'Bruto − taxas' }}</p>
+    </div>
+  </header>
+
+  <div class="ops-detail__body">
+    <div class="ops-detail__grid">
+      <div class="ops-detail__item">
+        <p class="ops-detail__label">Ativo</p>
+        <p class="ops-detail__value">{{ op.ativo }}</p>
+      </div>
+      <div class="ops-detail__item">
+        <p class="ops-detail__label">Tipo de operação</p>
+        <p class="ops-detail__value">{{ op.tipo_operacao }}</p>
+      </div>
+      <div class="ops-detail__item">
+        <p class="ops-detail__label">Data</p>
+        <p class="ops-detail__value">{{ data_br(op.data) }}</p>
+      </div>
+      <div class="ops-detail__item">
+        <p class="ops-detail__label">Quantidade</p>
+        <p class="ops-detail__value">{{ op.quantidade }}</p>
+      </div>
+      <div class="ops-detail__item">
+        <p class="ops-detail__label">Valor unitário</p>
+        <p class="ops-detail__value ops-money">{{ moeda(op.valor_unitario) }}</p>
+      </div>
+      <div class="ops-detail__item">
+        <p class="ops-detail__label">Valor bruto</p>
+        <p class="ops-detail__value ops-money">{{ moeda(op.valor_bruto) }}</p>
+      </div>
+      <div class="ops-detail__item">
+        <p class="ops-detail__label">Taxas</p>
+        <p class="ops-detail__value ops-money">{{ moeda(op.taxas) }}</p>
+      </div>
+      <div class="ops-detail__item ops-detail__item--accent">
+        <p class="ops-detail__label">Valor líquido</p>
+        <p class="ops-detail__value ops-money">{{ moeda(op.valor_liquido) }}</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="ops-detail__footer">
+    <a class="btn btn--ghost btn--sm" href="/operacoes">Lista de operações</a>
+    <a class="btn btn--primary btn--sm" href="/operacoes/editar/{{ op.id }}">Editar operação</a>
+  </footer>
+</section>
+{% else %}
+<div class="ops-card">
+  <div class="ops-empty">
+    <p class="ops-empty__title">Operação não encontrada</p>
+    <p class="ops-empty__text">O registro pode ter sido removido ou não pertence à sua conta.</p>
+    <a class="btn btn--primary btn--sm" href="/operacoes">Voltar para operações</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

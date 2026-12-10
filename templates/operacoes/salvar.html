@@ -1,0 +1,116 @@
+{% extends "operacoes/_layout.html" %}
+{% from "operacoes/_macros.html" import moeda, data_br %}
+
+{% set op = operacao if operacao is defined and operacao else none %}
+{% set lista_erros = erros if erros is defined and erros else [] %}
+{% set lista_erros = [lista_erros] if lista_erros is string else lista_erros %}
+
+{% block title %}{{ 'Erro ao salvar operação' if lista_erros else 'Operação salva' }} — Nexo Capital{% endblock %}
+{% block page_title %}{{ 'Erro ao salvar operação' if lista_erros else 'Operação salva' }}{% endblock %}
+
+{% block page_actions %}
+  <a class="btn btn--ghost btn--sm" href="/operacoes">Voltar para operações</a>
+{% endblock %}
+
+{% block content %}
+{% if lista_erros %}
+<section class="ops-intro">
+  <p class="ops-kicker">Salvamento</p>
+  <p class="ops-lead">A operação não foi salva. Revise os erros abaixo e tente novamente.</p>
+</section>
+
+<div class="ops-card">
+  <div class="ops-card__head">
+    <div>
+      <p class="ops-kicker">Não foi possível salvar</p>
+      <h2 class="ops-h2 ops-h2--sm">Corrija os erros abaixo</h2>
+    </div>
+    <span class="ops-badge ops-badge--venda">{{ lista_erros|length }} erro{{ '' if lista_erros|length == 1 else 's' }}</span>
+  </div>
+
+  <div class="ops-form__body">
+    <div class="flash-stack" role="alert">
+      {% for erro in lista_erros %}
+        <div class="flash flash--erro">{{ erro }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="ops-form__actions">
+      <a class="btn btn--primary" href="/operacoes/cadastrar">Corrigir e tentar novamente</a>
+      <a class="btn btn--ghost" href="/operacoes">Voltar para operações</a>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="ops-card">
+  <div class="ops-empty">
+    <span class="ops-action__icon" style="width: 46px; height: 46px;" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+    <p class="ops-empty__title">Operação salva com sucesso</p>
+    <p class="ops-empty__text">O registro foi adicionado à sua carteira e já aparece nas somas das operações.</p>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 0.6rem;">
+      {% if op %}
+        <a class="btn btn--primary btn--sm" href="/operacoes/detalhes/{{ op.id }}">Ver operação</a>
+      {% endif %}
+      <a class="btn btn--ghost btn--sm" href="/operacoes/cadastrar">Nova operação</a>
+      <a class="btn btn--ghost btn--sm" href="/operacoes">Ver todas</a>
+    </div>
+  </div>
+</div>
+
+{% if op %}
+<section class="ops-block">
+  <div class="ops-card">
+    <div class="ops-card__head">
+      <div>
+        <p class="ops-kicker">Registro</p>
+        <h2 class="ops-h2 ops-h2--sm">Resumo da operação</h2>
+      </div>
+      <span class="ops-id">#{{ op.id }}</span>
+    </div>
+
+    <div class="ops-detail__body">
+      <div class="ops-detail__grid">
+        <div class="ops-detail__item">
+          <p class="ops-detail__label">Ativo</p>
+          <p class="ops-detail__value">{{ op.ativo }}</p>
+        </div>
+        <div class="ops-detail__item">
+          <p class="ops-detail__label">Tipo</p>
+          <p class="ops-detail__value">{{ op.tipo_operacao }}</p>
+        </div>
+        <div class="ops-detail__item">
+          <p class="ops-detail__label">Data</p>
+          <p class="ops-detail__value">{{ data_br(op.data) }}</p>
+        </div>
+        <div class="ops-detail__item">
+          <p class="ops-detail__label">Quantidade</p>
+          <p class="ops-detail__value">{{ op.quantidade }}</p>
+        </div>
+        <div class="ops-detail__item">
+          <p class="ops-detail__label">Valor unitário</p>
+          <p class="ops-detail__value ops-money">{{ moeda(op.valor_unitario) }}</p>
+        </div>
+        <div class="ops-detail__item">
+          <p class="ops-detail__label">Valor bruto</p>
+          <p class="ops-detail__value ops-money">{{ moeda(op.valor_bruto) }}</p>
+        </div>
+        <div class="ops-detail__item">
+          <p class="ops-detail__label">Taxas</p>
+          <p class="ops-detail__value ops-money">{{ moeda(op.taxas) }}</p>
+        </div>
+        <div class="ops-detail__item ops-detail__item--accent">
+          <p class="ops-detail__label">Valor líquido</p>
+          <p class="ops-detail__value ops-money">{{ moeda(op.valor_liquido) }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "operacoes/_layout.html" %}
+{% from "operacoes/_macros.html" import data_iso %}
+
+{% block title %}Pesquisar operações — Nexo Capital{% endblock %}
+{% block page_title %}Pesquisar operações{% endblock %}
+
+{% block page_actions %}
+  <a class="btn btn--ghost btn--sm" href="/operacoes">Ver todas</a>
+{% endblock %}
+
+{% block content %}
+{% set f = filtros if filtros is defined and filtros else {} %}
+{% set tipo = f.get('tipo_pesquisa', 'id') %}
+
+<section class="ops-intro">
+  <p class="ops-kicker">Pesquisa</p>
+  <p class="ops-lead">Escolha o tipo de pesquisa para localizar uma operação pelo ID, pelo código do ativo ou por um intervalo de datas.</p>
+</section>
+
+{% if erros is defined and erros %}
+  <div class="flash-stack" role="alert">
+    {% for erro in erros %}
+      <div class="flash flash--erro">{{ erro }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="ops-search-layout">
+  <form class="ops-card ops-form" method="get" action="/operacoes/resultado">
+    <div class="ops-card__head">
+      <div>
+        <p class="ops-kicker">Critérios</p>
+        <h2 class="ops-h2 ops-h2--sm">O que você procura?</h2>
+      </div>
+    </div>
+
+    <div class="ops-form__body">
+      <div class="ops-form__grid">
+        <div class="field">
+          <label for="busca-tipo-pesquisa">Tipo de pesquisa</label>
+          <select id="busca-tipo-pesquisa" name="tipo_pesquisa" data-busca-tipo>
+            <option value="id"{% if tipo == 'id' %} selected{% endif %}>Por ID</option>
+            <option value="ativo"{% if tipo == 'ativo' %} selected{% endif %}>Por código do ativo</option>
+            <option value="periodo"{% if tipo == 'periodo' %} selected{% endif %}>Por intervalo de datas</option>
+          </select>
+        </div>
+
+        <div class="field" data-busca-campo="id"{% if tipo != 'id' %} hidden{% endif %}>
+          <label for="busca-id">ID da operação</label>
+          <input id="busca-id" name="id_operacao" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex.: 12" value="{{ f.get('id_operacao', '') }}" />
+          <p class="field__note">Informe o número do registro que deseja localizar.</p>
+        </div>
+
+        <div class="field" data-busca-campo="ativo"{% if tipo != 'ativo' %} hidden{% endif %}>
+          <label for="busca-ativo">Código do ativo</label>
+          <input id="busca-ativo" name="ativo" type="text" maxlength="6" placeholder="PETR4" value="{{ f.get('ativo', '') }}" data-op-ativo autocomplete="off" />
+          <p class="field__note">Busca todas as operações do investidor com esse ativo.</p>
+        </div>
+
+        <div class="field" data-busca-campo="periodo"{% if tipo != 'periodo' %} hidden{% endif %}>
+          <label for="busca-inicio">Data inicial</label>
+          <input id="busca-inicio" name="data_inicio" type="date" value="{{ data_iso(f.get('data_inicio', '')) }}" />
+        </div>
+
+        <div class="field" data-busca-campo="periodo"{% if tipo != 'periodo' %} hidden{% endif %}>
+          <label for="busca-fim">Data final</label>
+          <input id="busca-fim" name="data_fim" type="date" value="{{ data_iso(f.get('data_fim', '')) }}" />
+        </div>
+      </div>
+
+      <div class="ops-form__actions">
+        <button class="btn btn--primary" type="submit">Pesquisar</button>
+        <a class="btn btn--ghost" href="/operacoes/pesquisar">Limpar</a>
+      </div>
+    </div>
+  </form>
+
+  <aside class="ops-search-help">
+    <p class="ops-kicker">Como funciona</p>
+    <h2 class="ops-h2 ops-h2--sm">Dicas de pesquisa</h2>
+
+    <ul class="ops-help-list">
+      <li>
+        <span class="ops-help-list__num">01</span>
+        <div>
+          <p class="ops-help-list__title">Por ID</p>
+          <p class="ops-help-list__text">Localiza um registro específico e só mostra se ele pertence à sua conta.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ops-help-list__num">02</span>
+        <div>
+          <p class="ops-help-list__title">Por ativo</p>
+          <p class="ops-help-list__text">Retorna todas as operações do código informado, como <code>PETR4</code>.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ops-help-list__num">03</span>
+        <div>
+          <p class="ops-help-list__title">Por período</p>
+          <p class="ops-help-list__text">Considera as operações entre a data inicial e a data final.</p>
+        </div>
+      </li>
+    </ul>
+  </aside>
+</div>
+{% endblock %}
