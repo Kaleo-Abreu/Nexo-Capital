@@ -25,3 +25,13 @@ CREATE TABLE IF NOT EXISTS operacao (
 
     FOREIGN KEY (investidor_id) REFERENCES investidor(id)
 );
+
+UPDATE sqlite_sequence
+SET seq = 999999999
+WHERE name = 'operacao' AND seq < 999999999;
+
+INSERT INTO sqlite_sequence (name, seq)
+SELECT 'operacao', 999999999
+WHERE NOT EXISTS (
+    SELECT 1 FROM sqlite_sequence WHERE name = 'operacao'
+);

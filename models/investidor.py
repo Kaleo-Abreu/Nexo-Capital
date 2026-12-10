@@ -29,8 +29,8 @@ class Investidor:
 
         if not senha:
             self.erros.append("A senha é obrigatória.")
-        elif len(senha) < 8 or len(senha) > 300:
-            self.erros.append("A senha deve ter no mínimo 8 caracteres.")
+        elif len(senha) < 4 or len(senha) > 300:
+            self.erros.append("A senha deve ter no mínimo 4 caracteres.")
 
         if not email:
             self.erros.append("O email é obrigatório.")

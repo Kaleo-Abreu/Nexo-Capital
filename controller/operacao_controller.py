@@ -14,39 +14,33 @@ def home():
     return render_template("operacoes/index.html", operacoes=operacoes)
 
 def cadastro():
-    if session.get("investidor_id"):
-        if request.method == "GET":
-            return render_template("operacoes/cadastro.html")
-        elif request.method == "POST":
-            data = request.form.get("data")
-            ativo = request.form.get("ativo")
-            quantidade = request.form.get("quantidade")
-            valor_unitario = request.form.get("valor_unitario")
-            tipo_operacao = request.form.get("tipo_operacao")
-            valor_bruto = request.form.get("valor_bruto")
-            taxas = request.form.get("taxas")
-            valor_liquido = request.form.get("valor_liquido")
-            
-            dados = {
-                "data": data,
-                "ativo": ativo,
-                "quantidade": quantidade,
-                "valor_unitario": valor_unitario,
-                "tipo_operacao": tipo_operacao,
-                "valor_bruto": valor_bruto,
-                "taxas": taxas,
-                "valor_liquido": valor_liquido
-            }
-            
-            operacao = Operacao(dados)
-            if operacao.validate():
-                result = operacao.criar_operacao(session["investidor_id"])
-                if result:
-                    return render_template("operacoes/salvar.html")
-                return render_template("operacoes/salvar.html", erros="Erro ao salvar uma operacao")
-            else:
-                return render_template("operacoes/salvar.html", erros=operacao.errors)
-    return redirect(url_for("login"))
+    if not session.get("investidor_id"):
+        return redirect(url_for("login"))
+
+    if request.method == "GET":
+        return render_template("operacoes/cadastro.html")
+
+    dados = {
+        "data": request.form.get("data"),
+        "ativo": request.form.get("ativo"),
+        "quantidade": request.form.get("quantidade"),
+        "valor_unitario": request.form.get("valor_unitario"),
+        "tipo_operacao": request.form.get("tipo_operacao")
+    }
+
+    operacao = Operacao(dados)
+    if not operacao.validate():
+        return render_template("operacoes/cadastro.html", dados=dados, erros=operacao.errors)
+
+    result = operacao.criar_operacao(session["investidor_id"])
+    if result:
+        return render_template("operacoes/salvar.html")
+
+    return render_template(
+        "operacoes/cadastro.html",
+        dados=dados,
+        erros=["Erro ao salvar a operacao. Tente novamente."]
+    )
 
 def listar_operacoes():
     if not session.get("investidor_id"):

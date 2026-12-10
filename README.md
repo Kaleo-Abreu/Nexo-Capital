@@ -183,7 +183,7 @@ Na primeira execução, o banco `forum.db` é criado automaticamente na raiz do 
 
 - **Username:** 3 a 30 caracteres, sem espaços, único.
 - **E-mail:** formato válido e único.
-- **Senha:** mínimo de 8 caracteres; armazenada como hash.
+- **Senha:** mínimo de 4 caracteres; armazenada como hash.
 - **Ativo:** quatro letras maiúsculas seguidas de um ou dois números (ex.: `PETR4`, `HGLG11`).
 - **Data:** formato ISO e não pode estar no futuro.
 - **Quantidade:** inteiro positivo.

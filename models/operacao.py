@@ -24,7 +24,7 @@ class Operacao:
             self.errors.append("Informe uma data válida.")
 
         if not codigo_valido(ativo):
-            self.errors.append("O ativo deve ter quatro letras maiúsculas seguidas de um ou dois números.")
+            self.errors.append("O ativo deve ter quatro letras maiÃºsculas seguidas de um ou dois nÃºmeros.")
 
         if str(quantidade).isdigit() and int(quantidade) > 0:
             quantidade = int(quantidade)

@@ -3,7 +3,7 @@
 
 {% set op = operacao if operacao is defined and operacao else none %}
 {% set d = dados if dados is defined and dados else (op if op else {}) %}
-{% set op_id = op.id if op else (d.id|default('') or (request.view_args.get('id') if request.view_args else '') or '') %}
+{% set op_id = op.id if op else (d.id|default('') or (request.view_args.get('id_operacao') if request.view_args else '') or '') %}
 
 {% block title %}Editar operação — Nexo Capital{% endblock %}
 {% block page_title %}Editar operação{% endblock %}
@@ -85,7 +85,7 @@
 
       <div class="ops-form__actions">
         <button class="btn btn--primary" type="submit">Salvar alterações</button>
-        <a class="btn btn--ghost" href="{% if op_id %}/operacoes/{{ op_id }}{% else %}/operacoes{% endif %}">Cancelar</a>
+        <a class="btn btn--ghost" href="{% if op_id %}/operacoes/detalhes/{{ op_id }}{% else %}/operacoes{% endif %}">Cancelar</a>
       </div>
     </div>
   </form>
