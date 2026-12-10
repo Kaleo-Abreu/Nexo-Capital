@@ -21,10 +21,10 @@ class Operacao:
         tipo_operacao = self.data.get("tipo_operacao")
 
         if not data_valida(data):
-            self.errors.append("Informe uma data válida.")
+            self.errors.append("Informe uma data valida.")
 
         if not codigo_valido(ativo):
-            self.errors.append("O ativo deve ter quatro letras maiÃºsculas seguidas de um ou dois nÃºmeros.")
+            self.errors.append("O ativo deve ter quatro letras maiúsculas seguidas de um ou dois números.")
 
         if str(quantidade).isdigit() and int(quantidade) > 0:
             quantidade = int(quantidade)
