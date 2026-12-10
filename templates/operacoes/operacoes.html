@@ -61,6 +61,7 @@
         <table class="ops-table ops-table--wide">
           <thead>
             <tr>
+              <th>ID</th>
               <th>Data</th>
               <th>Ativo</th>
               <th>Tipo</th>
@@ -75,6 +76,7 @@
           <tbody>
             {% for item in lista %}
               <tr>
+                <td data-label="ID">{{ item.id }}</td>
                 <td data-label="Data">{{ data_br(item.data) }}</td>
                 <td data-label="Ativo"><span class="ops-ativo">{{ item.ativo }}</span></td>
                 <td data-label="Tipo">
